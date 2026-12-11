@@ -38,7 +38,7 @@ CPU 使用率: 14.1%
 ✅ 告警消息已成功发送到企业微信！
 ==============================
 ```
-![企业微信收到告警](images/day02-wecom-alert.jpg)
+<img src="images/day02-wecom-alert.jpg" alt="企业微信收到告警" width="400">
 
 ## 5. 踩坑记录
 
