@@ -1,22 +1,27 @@
 # Linux 生产级自动化巡检与告警工具
 
-本项目基于 Python 和 Shell 开发，用于自动化采集 Linux 服务器的 CPU、内存、磁盘等指标，并支持钉钉/企业微信告警。
+本项目基于 Python 和 Shell 开发，用于自动化采集 Linux 服务器的 CPU、内存、磁盘等指标，并支持企业微信 Webhook 告警。
 
 ## 🛠 技术栈
 - Python 3
 - psutil (系统指标采集)
-- Shell (后续补充)
+- requests (Webhook 告警请求)
+- configparser (配置文件解析)
+- Shell (自动化启动脚本)
 
 ## 📈 当前进度
 - [x] 项目初始化
 - [x] 编写基础指标采集脚本 (Day01)
 - [x] 增加阈值判断与 Webhook 告警 (Day02)
-- [ ] 增加多机批量巡检功能
+- [x] 抽离配置文件与 Shell 封装 (Day03)
+- [ ] 增加多机批量巡检功能 (Day04)
 
 ## 📖 实验记录
 - [Day01 - 基础巡检脚本指标采集](docs/Day01_巡检脚本基础指标采集.md)
 - [Day02 - 巡检脚本告警功能](docs/Day02_巡检脚本告警功能.md)
+- [Day03 - 配置文件抽离与 Shell 封装](docs/Day03_配置文件与Shell封装.md)
 
 ## 🚀 快速开始
-1. 安装依赖: `pip install psutil`
-2. 运行脚本: `python inspect.py`
+1. 安装依赖: `pip install psutil requests`
+2. 修改配置: 编辑 `config.ini` 文件，填入你的企业微信 Webhook 地址和告警阈值。
+3. 运行脚本: 在 Linux 终端或 Git Bash 下执行 `./inspect.sh`

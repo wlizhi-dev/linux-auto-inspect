@@ -3,20 +3,34 @@ import platform
 import os
 import requests
 import json
+import sys
+import configparser
 
-#1.定义告警阀值（为了测试，可以把CPU阈值设为1，这样一跑就会告警）
-THRESHOLDS = {
-    "cpu": 1.0,
-    "memory": 85.0,
-    "disk": 90.0
-}
+def load_config():
+    """读取配置文件"""
+    config = configparser.ConfigParser()
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(base_dir, 'config.ini')
+    if not os.path.exists(config_path):
+        print(f"❌ 找不到配置文件: {config_path}")
+        sys.exit(1)
+        
+    config.read(config_path, encoding='utf-8')
+    
+    thresholds = {
+        "cpu": config.getfloat('thresholds', 'cpu'),
+        "memory": config.getfloat('thresholds', 'memory'),
+        "disk": config.getfloat('thresholds', 'disk')
+    }
+    webhook_url = config.get('wecom', 'webhook_url')
+    
+    return thresholds, webhook_url
 
-# 你的钉钉 Webhook 地址（记得替换成你自己的）
-WEBHOOK_URL = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=952112ee-7720-4083-a1b8-0a30b2b58ff7"
+# 初始化加载配置
+THRESHOLDS, WEBHOOK_URL = load_config()
 
 def send_wecom_alert(message):
     """发送企业微信告警"""
-    # 如果没填 Webhook 地址，就只在终端打印
     if "你的Key填在这里" in WEBHOOK_URL:
         print(f"[模拟告警] 准备发送消息: {message}")
         return
@@ -24,14 +38,11 @@ def send_wecom_alert(message):
     headers = {'Content-Type': 'application/json'}
     data = {
         "msgtype": "text",
-        "text": {
-            "content": f"【服务器告警】\n{message}"
-        }
+        "text": {"content": f"【服务器告警】\n{message}"}
     }
     
     try:
         response = requests.post(WEBHOOK_URL, headers=headers, data=json.dumps(data))
-        # 企业微信返回的结果是一个 JSON，如果 errcode 为 0 就是成功
         result = response.json()
         if result.get("errcode") == 0:
             print("✅ 告警消息已成功发送到企业微信！")
@@ -39,6 +50,8 @@ def send_wecom_alert(message):
             print(f"❌ 告警发送失败: {result}")
     except Exception as e:
         print(f"❌ 发送告警时发生错误: {e}")
+
+
 
 def get_cpu_info():
     cpu_percent = psutil.cpu_percent(interval=1)
