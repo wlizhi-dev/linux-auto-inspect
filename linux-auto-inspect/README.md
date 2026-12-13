@@ -14,12 +14,13 @@
 - [x] 编写基础指标采集脚本 (Day01)
 - [x] 增加阈值判断与 Webhook 告警 (Day02)
 - [x] 抽离配置文件与 Shell 封装 (Day03)
-- [ ] 增加多机批量巡检功能 (Day04)
+- [x] 增加多机批量巡检功能 (Day04)
 
 ## 📖 实验记录
 - [Day01 - 基础巡检脚本指标采集](docs/Day01_巡检脚本基础指标采集.md)
 - [Day02 - 巡检脚本告警功能](docs/Day02_巡检脚本告警功能.md)
 - [Day03 - 配置文件抽离与 Shell 封装](docs/Day03_配置文件与Shell封装.md)
+- [Day04 - 多机批量巡检与SSH](docs/Day04_多机批量巡检与SSH.md)
 
 ## 🚀 快速开始
 1. 安装依赖: `pip install psutil requests`
