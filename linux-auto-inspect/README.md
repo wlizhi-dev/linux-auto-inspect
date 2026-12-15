@@ -9,6 +9,7 @@
 - configparser (配置文件解析)
 - Shell (自动化启动脚本)
 - Docker（容器化打包与运行）
+- Docker Compose
 
 ## 📈 当前进度
 - [x] 项目初始化
@@ -17,6 +18,7 @@
 - [x] 抽离配置文件与 Shell 封装 (Day03)
 - [x] 增加多机批量巡检功能 (Day04)
 - [x] Docker 容器化初探与镜像构建 (Day05)
+- [x] Docker Compose 多容器编排 (Day06)
 
 ## 📖 实验记录
 - [Day01 - 基础巡检脚本指标采集](docs/Day01_巡检脚本基础指标采集.md)
@@ -24,6 +26,7 @@
 - [Day03 - 配置文件抽离与 Shell 封装](docs/Day03_配置文件与Shell封装.md)
 - [Day04 - 多机批量巡检与SSH](docs/Day04_多机批量巡检与SSH.md)
 - [Day05 - Docker 容器化初探](docs/Day05_Docker容器化初探.md)
+- [Day06 - Docker Compose 多容器编排](docs/Day06_Docker_Compose多容器编排.md)
 
 ## 🚀 快速开始
 1. 安装依赖: `pip install psutil requests`
