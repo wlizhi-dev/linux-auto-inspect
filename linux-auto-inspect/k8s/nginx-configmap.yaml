@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-index
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+      <meta charset="UTF-8">
+      <title>K3s Nginx Demo</title>
+    </head>
+    <body>
+      <h1>K3s Kubernetes 实验成功</h1>
+      <p>这是通过 ConfigMap 挂载到 Nginx 的自定义首页</p>
+      <p>Day07 - K3s 轻量 Kubernetes 集群与核心对象实践</p>
+    </body>
+    </html>
